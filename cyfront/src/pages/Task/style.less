@@ -1,0 +1,130 @@
+// SearchStyles.less
+.search {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  float: right;
+}
+
+// styles.less
+.enlargedImage {
+  flex: 1;
+  overflow: auto;
+  max-height: 100%;
+  text-align: center;
+}
+
+// PicStyles.less
+.buttonStyle {
+  padding: 10px;
+  text-align: center;
+  background: #f5f5f5;
+  border-top: 1px solid #ddd;
+}
+
+.search-buttons {
+  display: flex;
+  gap: 10px; /* 保持“搜索”按钮与“全部信息”按钮之间的间距 */
+  margin-left: auto; /* 将“搜索”按钮组推至容器最右侧 */
+}
+
+.displayInline {
+  display: flex;
+  align-items: center; /* 垂直居中 */
+  margin-bottom: 10px; /* 根据需要添加外边距 */
+}
+
+
+/* 定义一些美化表格的样式 */
+.beautifulTable {
+  /* 例如，给表格添加边框 */
+  border: 1px solid #e8e8e8;
+}
+
+.beautifulTableRow {
+  /* 为表格行添加悬浮效果 */
+  &:hover {
+    background-color: #f5f5f5;
+  }
+}
+
+.beautiful-table-image {
+  /* 图片样式 */
+  border-radius: 4px;
+}
+
+.beautifulTableOperation {
+  /* 操作列按钮样式 */
+  margin-right: 8px;
+}
+
+.container {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* 在适当的CSS文件中添加 */
+.transparentRedBorder {
+  border: 2px solid rgba(255, 0, 0, 0.5); /* 红色边框，50%的透明度 */
+  background-color: rgba(255, 0, 0, 0.1); /* 给背景添加轻微的红色，增加选中区域的可见性 */
+}
+
+
+
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* 黑色背景，50%透明度 */
+  z-index: 1000; /* 确保遮罩层在其他内容之上 */
+}
+
+
+
+.overlay1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  //background: rgba(0, 0, 0, 0.5);
+  z-index: 1000; /* 确保覆盖层在所有内容之上 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mask1 {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999; /* 确保遮罩层在内容之上，但在 Spin 之下 */
+}
+
+
+.spin1{
+  position: absolute;
+  top: 35%; /* 调整 top 的值来改变 Spin 组件的位置 */
+  left: 60%;
+  transform: translate(-50%, -50%);
+  z-index: 1001; /* 确保 Spin 组件在遮罩层之上 */
+  display: flex;
+  flex-direction: column; /* 确保提示文字和 Spin 组件垂直排列 */
+  align-items: center;
+  font-size: 100px;
+}
+
+
+
+
+
+
+
+
+
+

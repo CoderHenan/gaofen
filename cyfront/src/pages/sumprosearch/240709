@@ -1,0 +1,124 @@
+import React, { useEffect } from 'react';
+import { connect } from 'umi';
+import { Table, Spin, Alert, Card, Row, Col } from 'antd';
+import { PageContainer } from '@ant-design/pro-layout';
+
+const SurveyStatistics = ({ dispatch, surveyStatistics }) => {
+  const { data, basicSituationData, loading } = surveyStatistics;
+
+  useEffect(() => {
+    dispatch({
+      type: 'surveyStatistics/fetchSurveyStatistics',
+    });
+    dispatch({
+      type: 'surveyStatistics/fetchBasicSituationStatistics',
+    });
+  }, [dispatch]);
+
+  const finalResultColumns = [
+    {
+      title: '总数据条数',
+      dataIndex: 'total_count',
+      key: 'total_count',
+    },
+    {
+      title: '类型数量',
+      dataIndex: 'type_count',
+      key: 'type_count',
+    },
+    {
+      title: '已调查数量',
+      dataIndex: 'surveyed_count',
+      key: 'surveyed_count',
+    },
+    {
+      title: '未调查数量',
+      dataIndex: 'not_surveyed_count',
+      key: 'not_surveyed_count',
+    },
+  ];
+
+  const finalResultData = [
+    {
+      key: '1',
+      total_count: data.total_count,
+      surveyed_count: data.surveyed_count,
+      not_surveyed_count: data.not_surveyed_count,
+      type_count: data.type_count,
+    },
+  ];
+
+  const basicSituationColumns = [
+    {
+      title: '种类名称',
+      dataIndex: 'sur_type',
+      key: 'sur_type',
+    },
+    {
+      title: '种类数量',
+      dataIndex: 'vquantity',
+      key: 'vquantity',
+      defaultSortOrder: 'descend',
+      sorter: (a, b) => a.vquantity - b.vquantity,
+    },
+    {
+      title: '已调查数量',
+      dataIndex: 'vyield',
+      key: 'vyield',
+    },
+    {
+      title: '未调查数量',
+      dataIndex: 'varea',
+      key: 'varea',
+    },
+  ];
+
+  return (
+    <PageContainer>
+      <Spin spinning={loading}>
+        <Row gutter={16}>
+          <Col span={24}>
+            <Card title="最终成果统计">
+              <Table
+                columns={finalResultColumns}
+                dataSource={finalResultData}
+                pagination={false}
+              />
+              {!loading && data.total_count === 0 && (
+                <Alert
+                  message="没有数据"
+                  description="当前没有可用的调查数据。"
+                  type="info"
+                  showIcon
+                />
+              )}
+            </Card>
+          </Col>
+        </Row>
+        <Row gutter={16} style={{ marginTop: 24 }}>
+          <Col span={24}>
+            <Card title="各类基本情况">
+              <Table
+                columns={basicSituationColumns}
+                dataSource={basicSituationData} // 使用各类基本情况数据
+                pagination={false}
+              />
+              {!loading && basicSituationData.length === 0 && (
+                <Alert
+                  message="没有数据"
+                  description="当前没有可用的基本情况数据。"
+                  type="info"
+                  showIcon
+                />
+              )}
+            </Card>
+          </Col>
+        </Row>
+      </Spin>
+    </PageContainer>
+  );
+};
+
+export default connect(({ surveyStatistics }) => ({
+  surveyStatistics,
+}))(SurveyStatistics);

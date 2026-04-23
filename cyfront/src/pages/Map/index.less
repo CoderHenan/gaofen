@@ -1,0 +1,109 @@
+// 去掉logo和版权信息
+.amap-copyright, .amap-logo {
+    display: none;
+    opacity: 0 !important;
+}
+
+// 地图大小
+#mapContainer {
+  width: 100%;
+  height: 450px;
+}
+
+// 模态框样式（展示大图）
+.custom-modal {
+  width: auto;
+  height: auto;
+  .ant-modal-content {
+    border-radius: 12px;
+    overflow: hidden;
+    .ant-modal-body {
+      width: auto;
+      display: flex;
+      justify-content: center; /* 水平居中 */
+      align-items: center; /* 垂直居中 */
+      height: 100%; /* 或者设置一个具体的高度，确保有足够的空间来居中内容 */
+    }
+    .ant-modal-confirm-body-wrapper {
+      width: auto;
+      height: auto;
+      display: flex;
+      justify-content: center; /* 水平居中 */
+      align-items: center; /* 垂直居中 */
+      height: 100%; /* 确保有足够的高度 */
+    }
+  }
+
+  .image-container {
+    display: flex;
+    width: auto; /* 设置容器宽度为100% */
+    height: auto; /* 高度自适应 */
+    display: flex;
+    justify-content: center; /* 水平居中 */
+    align-items: center; /* 垂直居中 */
+
+    img {
+      display: flex;
+      width: 100%;
+      cursor: pointer;
+      border-radius: 8px; // 添加这行来给图片添加圆角
+    }
+  }
+}
+
+// 调整信息窗体
+.infowindow {
+  // padding: 15px;
+  width: 230px;
+  height: auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+
+  .content {
+    padding: 11px;
+    width: 230px;
+    height: auto;
+    .title {
+      height: auto;
+      padding: 0;
+      margin-bottom: 5px;
+
+      span {
+        font-weight: 700;
+      }
+    }
+    .address {
+      height: auto;
+      padding: 0;
+      margin-bottom: 5px;
+      span {
+        font-size: 12px;
+      }
+    }
+
+    .image {
+      height: auto;
+      width: auto;
+      img {
+        width: 100%; /* 让图片宽度填满其父元素 */
+        height: auto; /* 让高度自适应，保持宽高比 */
+        max-width: 100%; /* 设置图片的最大宽度为其父元素的宽度 */
+        display: block; /* 确保图片在父元素中水平居中 */
+        margin: 0 auto; /* 水平居中图片 */
+        border-radius: 6px; /* 图片圆角 */
+      }
+    }
+  }
+}
+
+// 信息窗体的箭头
+#infoimg {
+    width: 32px;
+    height: 23px;
+    position: absolute;
+    left: calc(-5% - 15px);
+    bottom: -23px;
+    transform: rotate(90deg) scaleX(-1); /* 将图片顺时针旋转40度 */
+    top: calc(60% - 10px); /* 向上移动40% */
+}
